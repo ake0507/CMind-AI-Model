@@ -24,7 +24,13 @@ The label mapping below matches [`CMind_English_DistilBERT/config.json`](CMind_E
 ```text
 CMind-AI-Model/
 ├── .gitattributes                         # Git LFS tracking for *.safetensors and *.bin
+├── app.py                                 # Gradio web UI to test the model interactively
 ├── README.md                              # Project documentation
+├── requirements.txt                       # Python dependencies (inference, UI, and training)
+├── dataset/
+│   └── CMind_English_Dataset.csv          # 4,000-row synthetic English complaint dataset
+├── notebooks/
+│   └── CMind_Training.ipynb               # DistilBERT training & evaluation notebook (Colab)
 └── CMind_English_DistilBERT/              # Saved model & tokenizer artifacts
     ├── config.json                        # Model architecture and id2label/label2id config
     ├── model.safetensors                  # Model weights (~255 MB / 267,838,720 bytes, Git LFS)
@@ -33,7 +39,7 @@ CMind-AI-Model/
     └── training_args.bin                  # Saved Hugging Face TrainingArguments (~5.3 KB, Git LFS)
 ```
 
-> **Note:** Large binary files (`*.safetensors`, `*.bin`) are stored with **Git LFS**. The training notebook referenced in the documentation (`CMind_English_Only_Training.ipynb`) and the CSV datasets are **not** included in this repository. Because the model was saved with `transformers` `5.27.1`, tokenizer assets are stored in `tokenizer.json` and `tokenizer_config.json` rather than separate `vocab.txt` / `special_tokens_map.json` files.
+> **Note:** Large binary files (`*.safetensors`, `*.bin`) are stored with **Git LFS**. Because the model was saved with `transformers` `5.27.1`, tokenizer assets are stored in `tokenizer.json` and `tokenizer_config.json` rather than separate `vocab.txt` / `special_tokens_map.json` files.
 
 ---
 
@@ -57,13 +63,29 @@ git lfs pull
 
 ### 2. Install Dependencies
 
+For inference and the Gradio UI:
+
 ```bash
-pip install torch transformers safetensors
+python -m pip install torch "transformers>=5.27.1" safetensors gradio
+```
+
+Or install everything (including training & evaluation notebook packages):
+
+```bash
+python -m pip install -r requirements.txt
 ```
 
 > The saved configuration reports `transformers_version: "5.27.1"`.
 
-### 3. Run Inference
+### 3. Test with the Gradio Web UI
+
+```bash
+python app.py
+```
+
+Open the local URL printed in the terminal (by default `http://127.0.0.1:7860`) to enter complaints, view all four class confidence scores, and click built-in examples.
+
+### 4. Run Inference in Python
 
 > In the project report, the model was originally saved to `/content/CMind_Trained_Model` in Google Colab. In this repository, it is stored at `./CMind_English_DistilBERT`.
 
@@ -103,7 +125,7 @@ def classify_complaint(text: str) -> dict:
 print(classify_complaint("There is no water supply in our neighborhood."))
 ```
 
-### 4. Planned CMind Integration Workflow
+### 5. Planned CMind Integration Workflow
 
 1. A citizen submits a complaint through the CMind platform.
 2. The backend receives the English complaint text.

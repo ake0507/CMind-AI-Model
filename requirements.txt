@@ -11,3 +11,6 @@ pandas
 scikit-learn
 matplotlib
 seaborn
+
+# Web UI demo (app.py)
+gradio
