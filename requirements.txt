@@ -1,0 +1,13 @@
+# Core model & inference dependencies
+torch
+transformers>=5.27.1
+safetensors
+
+# Training & evaluation dependencies (notebooks/CMind_Training.ipynb)
+datasets
+accelerate
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
