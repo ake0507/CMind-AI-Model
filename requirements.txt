@@ -3,11 +3,12 @@ torch
 transformers>=5.27.1
 safetensors
 
-# Training & evaluation dependencies (notebooks/CMind_Training.ipynb)
+# Training & evaluation dependencies (notebooks/CMind_Training_Model_Comparison.ipynb)
 datasets
 accelerate
 numpy
 pandas
+jinja2  # required for pandas DataFrame.style.format() in comparison table
 scikit-learn
 matplotlib
 seaborn
