@@ -271,21 +271,6 @@ The figures below are **historical results from earlier experiments** documented
 
 ---
 
-## Limitations & Next Steps
-
-1. **English-only baseline:** Trained and evaluated only on English text; Amharic (`am`) and Afaan Oromoo (`om`) reports are filtered out by the notebook.
-2. **Synthetic training data:** `CMind_English_Diverse_4000.csv` is entirely synthetic (`source=synthetic_generated`, `verified=False`). Template diversity and group splitting reduce leakage, but cannot replace genuine citizen complaints.
-3. **Uncommitted comparison metrics:** The 3-model comparison results (`CMind_model_comparison_test_metrics.csv`) and confusion matrix are not yet saved inside the repo.
-4. **Ambiguous / multi-category complaints:** Reports overlapping two categories (e.g., construction debris blocking a road, or a broken utility pole beside a road) require clear labeling guidelines and human verification.
-5. **Recommended next steps:**
-   - Collect, anonymize, and human-verify independently written real-world English citizen complaints.
-   - Keep real and synthetic data strictly separated (never include synthetic rows in the final held-out test set).
-   - Run the comparison notebook end-to-end and commit `CMind_model_comparison_test_metrics.csv` plus the confusion matrix and split counts.
-   - Update Cell 16 (`tokenizer=tokenizer` → `processing_class=tokenizer`) for full `transformers` 5.x compatibility.
-   - Perform error analysis, confidence calibration, and ongoing monitoring once integrated into CMind.
-
----
-
 ## Source Documents & Author
 
 This README reflects the current files in `CMind_English_DistilBERT/`, `dataset/`, `notebooks/`, `app.py`, and `requirements.txt`, along with historical context from the senior project reports:
